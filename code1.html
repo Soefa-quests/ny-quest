@@ -5,17 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Код Нового года — Шифровка 1</title>
 </head>
-<body style="margin:0;padding:24px;background:#eaf2ff;font-family:sans-serif;">
-  <div style="max-width:420px;margin:40px auto;padding:28px 22px;border:3px solid #2b4c7e;border-radius:18px;background:#ffffff;text-align:center;">
-    <div style="font-size:21px;font-weight:700;color:#1b355c;margin-bottom:8px;">
+<body style="margin:0;min-height:100vh;padding:24px;box-sizing:border-box;background:#eaf2ff;font-family:sans-serif;display:flex;align-items:center;justify-content:center;">
+  <div style="width:100%;max-width:380px;padding:32px 24px;box-sizing:border-box;border:3px solid #2b4c7e;border-radius:22px;background:#ffffff;text-align:center;">
+    <div style="font-size:22px;font-weight:700;color:#1b355c;margin-bottom:8px;">
       Входящая шифровка № 1
     </div>
-    <div style="font-size:14px;color:#3d5a80;margin-bottom:20px;">
-      Нажмите Play, чтобы прослушать сообщение спутника
+    <div id="hint" style="font-size:15px;color:#3d5a80;margin-bottom:26px;">
+      Нажмите на кнопку, чтобы прослушать сообщение спутника
     </div>
-    <audio controls preload="metadata" controlsList="nodownload" style="width:100%;">
-      <source src="code1.mp3" type="audio/mpeg">
-    </audio>
+    <button id="playBtn" type="button" aria-label="Воспроизвести" style="width:124px;height:124px;border-radius:50%;border:none;background:#d62828;color:#ffffff;font-size:48px;line-height:124px;padding:0 0 0 8px;cursor:pointer;">&#9654;</button>
+    <audio id="track" preload="metadata" src="code1.mp3"></audio>
   </div>
+  <script>
+    const btn = document.getElementById('playBtn');
+    const track = document.getElementById('track');
+    const hint = document.getElementById('hint');
+    btn.addEventListener('click', () => {
+      if (track.paused) {
+        track.play();
+        btn.innerHTML = '&#10074;&#10074;';
+        btn.style.padding = '0';
+        hint.textContent = 'Идёт передача сообщения...';
+      } else {
+        track.pause();
+        btn.innerHTML = '&#9654;';
+        btn.style.padding = '0 0 0 8px';
+        hint.textContent = 'Пауза — нажмите, чтобы продолжить';
+      }
+    });
+    track.addEventListener('ended', () => {
+      btn.innerHTML = '&#9654;';
+      btn.style.padding = '0 0 0 8px';
+      hint.textContent = 'Сообщение прослушано — нажмите, чтобы повторить';
+    });
+  </script>
 </body>
 </html>
