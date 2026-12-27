@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Код Нового года — Финал</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1f4277 0%, #0f2342 65%, #091529 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 15% 20%, rgba(255,255,255,0.85), transparent),
+        radial-gradient(3px 3px at 78% 14%, rgba(255,255,255,0.65), transparent),
+        radial-gradient(2px 2px at 42% 38%, rgba(255,255,255,0.75), transparent),
+        radial-gradient(2.5px 2.5px at 88% 55%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(2px 2px at 12% 76%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(3px 3px at 64% 84%, rgba(255,255,255,0.55), transparent);
+      animation: drift 9s linear infinite;
+    }
+    @keyframes drift {
+      0% { transform: translateY(-12px); }
+      50% { transform: translateY(12px); }
+      100% { transform: translateY(-12px); }
+    }
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 380px;
+      padding: 32px 24px 28px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, #ffffff 0%, #edf5ff 100%);
+      border: 3px solid #7db4f0;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 0 0 4px rgba(255, 255, 255, 0.85);
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #dcebff;
+      color: #1b3b6f;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #132c52;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+    .hint {
+      font-size: 15px;
+      color: #3a5a85;
+      margin-bottom: 26px;
+      line-height: 1.4;
+      min-height: 42px;
+    }
+    .play-btn {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      border: 5px solid #ffffff;
+      background: radial-gradient(circle at 35% 30%, #ff4d4d 0%, #d62828 65%, #9e1616 100%);
+      color: #ffffff;
+      font-size: 48px;
+      line-height: 118px;
+      padding: 0 0 0 8px;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(214, 40, 40, 0.45);
+      transition: transform 0.15s ease;
+    }
+    .play-btn:active {
+      transform: scale(0.95);
+    }
+    .play-btn.playing {
+      padding: 0;
+      animation: pulse 1.4s ease-out infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(214, 40, 40, 0.55); }
+      70% { box-shadow: 0 0 0 22px rgba(214, 40, 40, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(214, 40, 40, 0); }
+    }
+    .footer {
+      margin-top: 22px;
+      font-size: 12px;
+      color: #5c7ba3;
+      letter-spacing: 0.03em;
+    }
+  </style>
+</head>
+<body>
+  <div class="snow"></div>
+  <div class="card">
+    <div class="badge">&#10052; Миссия выполнена</div>
+    <div class="title">
+      Финальное поздравление
+    </div>
+    <div id="hint" class="hint">
+      Нажмите на кнопку, чтобы прослушать поздравление спутника
+    </div>
+    <button id="playBtn" class="play-btn" type="button" aria-label="Воспроизвести">&#9654;</button>
+    <audio id="track" preload="metadata" src="code8.mp3"></audio>
+    <div class="footer">Квест «Код Нового года»</div>
+  </div>
+  <script>
+    const btn = document.getElementById('playBtn');
+    const track = document.getElementById('track');
+    const hint = document.getElementById('hint');
+    btn.addEventListener('click', () => {
+      if (track.paused) {
+        track.play();
+        btn.innerHTML = '&#10074;&#10074;';
+        btn.classList.add('playing');
+        hint.textContent = 'Идёт передача поздравления...';
+      } else {
+        track.pause();
+        btn.innerHTML = '&#9654;';
+        btn.classList.remove('playing');
+        hint.textContent = 'Пауза — нажмите, чтобы продолжить';
+      }
+    });
+    track.addEventListener('ended', () => {
+      btn.innerHTML = '&#9654;';
+      btn.classList.remove('playing');
+      hint.textContent = 'Поздравление прослушано — нажмите, чтобы повторить';
+    });
+  </script>
+</body>
+</html>
